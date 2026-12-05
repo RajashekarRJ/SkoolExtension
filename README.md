@@ -1,5 +1,8 @@
 # Skool One-Click Join
 
+[![Unit tests](https://github.com/RajashekarRJ/SkoolExtension/actions/workflows/unit-tests.yml/badge.svg?branch=main)](https://github.com/RajashekarRJ/SkoolExtension/actions/workflows/unit-tests.yml)
+[![Chrome posting tests](https://github.com/RajashekarRJ/SkoolExtension/actions/workflows/chrome-tests.yml/badge.svg?branch=main)](https://github.com/RajashekarRJ/SkoolExtension/actions/workflows/chrome-tests.yml)
+
 The enabled extension runs your selected posting mode with your signed-in Skool account. No community-card click is required.
 
 <img src="docs/side-panel.png" alt="Skool Companion side panel with both posting modes selected, continuous automation enabled, and the post draft form" width="420">
