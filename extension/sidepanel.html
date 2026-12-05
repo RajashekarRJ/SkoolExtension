@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skool Companion</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <script src="sidepanel.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img class="brand-icon" src="icons/icon-48.png" alt=""><div>skool<span class="brand-sub">COMPANION</span></div></div>
+    <button class="icon-button" id="open-skool" aria-label="Open Skool" title="Open Skool">↗</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span class="live-dot"></span> A LITTLE LESS CLICKING</div>
+      <h1>Find your<br>next circle<span class="blue">.</span></h1>
+      <p>We find free communities, join them,<br>and keep moving to the next.</p>
+    </section>
+
+    <section class="settings-card" aria-labelledby="mode-heading">
+      <h2 id="mode-heading">Posting mode</h2>
+      <fieldset id="community-mode" class="mode-options">
+        <legend>Choose where to post · select one or both</legend>
+        <label class="mode-option" for="mode-new">
+          <input id="mode-new" name="communityMode" type="checkbox" value="new" checked>
+          <span>Join a random new community → post</span>
+        </label>
+        <label class="mode-option" for="mode-joined">
+          <input id="mode-joined" name="communityMode" type="checkbox" value="joined">
+          <span>Visit joined communities → post</span>
+        </label>
+      </fieldset>
+      <p id="mode-description">Randomly choose new free communities, join, and publish your saved draft.</p>
+      <p id="membership-summary" class="settings-hint" hidden></p>
+      <span id="mode-saved" role="status"></span>
+    </section>
+
+    <label class="automation-card" for="enabled-toggle">
+      <span class="automation-icon" aria-hidden="true">ϟ</span>
+      <span class="automation-copy"><strong>Continuous automation</strong><span id="automation-description">Always on · joins random free communities</span></span>
+      <input type="checkbox" id="enabled-toggle" role="switch" checked disabled aria-label="Continuous automation is always enabled">
+      <span class="toggle-track" aria-hidden="true"><span></span></span>
+    </label>
+
+    <aside class="queue-card" id="queue-info" hidden>
+      <span class="queue-icon" aria-hidden="true">↻</span>
+      <div><strong id="queue-heading">Auto-next is on</strong><p id="queue-caption"></p></div>
+      <span id="queue-count"></span>
+    </aside>
+
+    <section class="settings-card" aria-labelledby="approval-heading">
+      <h2 id="approval-heading">Membership approvals</h2>
+      <p id="approval-summary" role="status">Pending requests are checked every hour while Chrome is running.</p>
+      <p class="settings-hint">Everything uses one Skool tab. Due checks wait for the current join or post to finish, then return to the previous page.</p>
+    </section>
+
+    <section class="settings-card" aria-labelledby="draft-heading">
+      <h2 id="draft-heading">Your post draft</h2>
+      <p>Save once. Publish in new or already-joined communities using the mode above.</p>
+      <form id="draft-form">
+        <label for="post-title">Post title (optional)</label>
+        <input id="post-title" maxlength="150" placeholder="Use the first line of my draft">
+        <label for="post-body">Your draft</label>
+        <textarea id="post-body" rows="5" placeholder="Write the exact post you want to publish…"></textarea>
+        <label class="check-label"><input id="post-enabled" type="checkbox"> Publish this draft automatically</label>
+        <p class="settings-hint">General when available, otherwise the default category. Wait 30–60 seconds between communities. Each draft is submitted once per community.</p>
+        <button class="save-button" type="submit">Save draft</button>
+        <span id="draft-saved" role="status"></span>
+      </form>
+    </section>
+
+    <details class="settings-card">
+      <summary>Answers to join questions</summary>
+      <form id="answers-form">
+        <label for="join-fallback">Simple answer for other questions</label>
+        <textarea id="join-fallback" rows="2" required>I’d like to learn from other members.</textarea>
+        <label for="join-email">Email (optional override)</label>
+        <input id="join-email" type="email" placeholder="Use my Skool account email">
+        <p class="settings-hint">Save specific answers below. A question containing your text uses its saved answer.</p>
+        <div id="answer-rows"></div>
+        <button class="text-button" id="add-answer" type="button">+ Add question and answer</button>
+        <button class="save-button" type="submit">Save answers</button>
+        <span id="answers-saved" role="status"></span>
+      </form>
+    </details>
+
+    <section class="current-card" aria-labelledby="current-heading">
+      <div class="section-top"><h2 id="current-heading">YOUR NEXT COMMUNITY</h2><span class="status-pill" id="current-status">Ready</span></div>
+      <div class="community-heading">
+        <div class="community-avatar" id="current-avatar" aria-hidden="true">↗</div>
+        <div class="community-copy"><h3 id="current-name">Finding your next community</h3><span id="current-domain">Free communities on Skool</span></div>
+      </div>
+      <p class="current-message" id="current-message" role="status">The enabled extension finds and joins free communities automatically. Progress will appear here.</p>
+      <p id="current-post" class="post-result" role="status" hidden></p>
+      <ol class="steps" id="steps">
+        <li><span class="step-dot">1</span><span>Open community</span></li>
+        <li><span class="step-dot">2</span><span>Select the free plan</span></li>
+        <li><span class="step-dot">3</span><span>Complete join questions</span></li>
+        <li><span class="step-dot">4</span><span>Confirm membership</span></li>
+      </ol>
+    </section>
+
+    <section class="session-stats" aria-label="This session">
+      <div><strong id="joined-count">0</strong><span>Joined</span></div>
+      <span class="stat-divider"></span>
+      <div><strong id="pending-count">0</strong><span>Awaiting approval</span></div>
+      <span class="session-label">THIS<br>SESSION</span>
+    </section>
+
+    <section class="activity-section" aria-labelledby="activity-heading">
+      <div class="section-top"><h2 id="activity-heading">RECENT ACTIVITY</h2><span class="subtle" id="activity-count">0 communities</span></div>
+      <div id="activity-list" class="activity-list"></div>
+      <div id="empty-activity" class="empty-activity"><span aria-hidden="true">◎</span><p>Finding free communities.</p><span>Your recent communities will appear here.</span></div>
+    </section>
+    <p id="panel-error" role="alert" hidden></p>
+  </main>
+
+  <footer>
+    <button class="discovery-button" id="discover">Start selected mode <span aria-hidden="true">↗</span></button>
+    <p><span class="small-dot"></span> Your Skool account. Your communities.</p>
+  </footer>
+</body>
+</html>

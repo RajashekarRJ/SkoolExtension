@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Skool One-Click Join",
+  "version": "2.5.1",
+  "minimum_chrome_version": "116",
+  "description": "Join random free Skool communities or post your saved draft in communities you already belong to.",
+  "permissions": ["storage", "scripting", "sidePanel", "alarms"],
+  "host_permissions": ["https://www.skool.com/*", "https://skool.com/*"],
+  "background": { "service_worker": "worker.js" },
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": { "default_title": "Open Skool Companion", "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png" } },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "content_scripts": [{
+    "matches": ["https://www.skool.com/*", "https://skool.com/*"],
+    "js": ["routes.js", "actions.js", "join.js", "post.js"],
+    "run_at": "document_start"
+  }]
+}
